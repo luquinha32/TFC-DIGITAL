@@ -10,22 +10,26 @@
 
     <nav class="main-nav" aria-label="Navegação principal">
 
-      <button type="button" class="nav-link" [class.active]="secao === 'visao-geral'"
+      <button type="button" class="nav-link"
+        [class.active]="secao === 'visao-geral'"
         (click)="abrirSecao('visao-geral')">
         <span class="nav-icon">⌂</span> Início
       </button>
 
-      <button type="button" class="nav-link" [class.active]="secao === 'entregar'"
+      <button type="button" class="nav-link"
+        [class.active]="secao === 'entregar'"
         (click)="abrirSecao('entregar')">
         <span class="nav-icon">▤</span> Meu trabalho
       </button>
 
-      <button type="button" class="nav-link" [class.active]="secao === 'arquivos'"
+      <button type="button" class="nav-link"
+        [class.active]="secao === 'arquivos'"
         (click)="abrirSecao('arquivos')">
         <span class="nav-icon">▱</span> Meus arquivos
       </button>
 
-      <button type="button" class="nav-link" [class.active]="secao === 'configuracoes'"
+      <button type="button" class="nav-link"
+        [class.active]="secao === 'configuracoes'"
         (click)="abrirSecao('configuracoes')">
         <span class="nav-icon">⚙</span> Configurações
       </button>
@@ -34,23 +38,32 @@
 
     <div class="header-actions">
 
-      <a class="help-link" href="mailto:suporte@tfcdigital.edu.br" aria-label="Central de ajuda">
+      <a class="help-link"
+        href="mailto:suporte@tfcdigital.edu.br"
+        aria-label="Central de ajuda">
         ? <span>Ajuda</span>
       </a>
 
-      <button class="notification-button" type="button"
+      <button class="notification-button"
+        type="button"
         aria-label="Notificações"
         (click)="mensagem = 'Você está em dia com as notificações.'">
         ♧<span class="notification-dot"></span>
       </button>
 
-      <button class="header-profile" type="button" (click)="abrirSecao('perfil')">
+      <button class="header-profile"
+        type="button"
+        (click)="abrirSecao('perfil')">
+
         <span class="avatar">{{ iniciais }}</span>
+
         <span class="header-profile-text">
           <strong>{{ aluno.nome }}</strong>
           <small>Área do aluno</small>
         </span>
+
         <span class="chevron">⌄</span>
+
       </button>
 
     </div>
@@ -58,24 +71,43 @@
 
   <main class="page-content">
 
-    <div class="global-message" *ngIf="mensagem && secao === 'visao-geral'">
+    <div class="global-message"
+      *ngIf="mensagem && secao === 'visao-geral'">
       {{ mensagem }}
     </div>
 
     <!-- VISÃO GERAL -->
-    <section *ngIf="secao === 'visao-geral'" class="dashboard">
+
+    <section *ngIf="secao === 'visao-geral'"
+      class="dashboard">
 
       <div class="welcome-row">
+
         <div>
-          <span class="eyebrow">SEU ESPAÇO ACADÊMICO · SEMESTRE 2026.2</span>
-          <h1>Olá, {{ aluno.nome }}! <span class="wave">✦</span></h1>
-          <p>Que bom ter você por aqui. Continue avançando no seu TCC!</p>
+          <span class="eyebrow">
+            SEU ESPAÇO ACADÊMICO · SEMESTRE 2026.2
+          </span>
+
+          <h1>
+            Olá, {{ aluno.nome }}!
+            <span class="wave">✦</span>
+          </h1>
+
+          <p>
+            Que bom ter você por aqui.
+            Continue avançando no seu TCC!
+          </p>
         </div>
 
         <div class="deadline-badge">
           <span class="deadline-icon">◷</span>
-          <span>Prazo final<strong>28 jun. · 23:59</strong></span>
+
+          <span>
+            Prazo final
+            <strong>28 jun. · 23:59</strong>
+          </span>
         </div>
+
       </div>
 
       <div class="dashboard-grid">
@@ -83,34 +115,52 @@
         <section class="card project-card">
 
           <div class="card-heading">
+
             <div>
               <span class="eyebrow">ACOMPANHAMENTO</span>
               <h2>Meu trabalho</h2>
             </div>
-            <span class="status"><i></i> Em desenvolvimento</span>
+
+            <span class="status">
+              <i></i> Em desenvolvimento
+            </span>
+
           </div>
 
           <div class="project-main">
 
             <div class="project-copy">
-              <span class="project-tag">TCC II <span>•</span> {{ area }}</span>
+
+              <span class="project-tag">
+                TCC II <span>•</span> {{ area }}
+              </span>
 
               <h3>{{ tituloTcc }}</h3>
 
               <div class="advisor">
+
                 <span class="advisor-avatar">AL</span>
+
                 <span>
                   <small>Orientador</small>
                   <strong>{{ orientador }}</strong>
                 </span>
+
               </div>
+
             </div>
 
-            <div class="progress-ring" [style.--progress]="progresso + '%'">
+            <div class="progress-ring"
+              [style.--progress]="progresso + '%'">
+
               <div>
-                <strong>{{ progresso }}<small>%</small></strong>
+                <strong>
+                  {{ progresso }}<small>%</small>
+                </strong>
+
                 <span>concluído</span>
               </div>
+
             </div>
 
           </div>
@@ -118,8 +168,14 @@
           <div class="stages-area">
 
             <div class="stages-heading">
+
               <strong>Progresso das etapas</strong>
-              <span>{{ etapasConcluidas }} de {{ etapas.length }} concluídas</span>
+
+              <span>
+                {{ etapasConcluidas }} de
+                {{ etapas.length }} concluídas
+              </span>
+
             </div>
 
             <div class="progress-track">
@@ -128,7 +184,8 @@
 
             <div class="stage-list">
 
-              <div class="stage" *ngFor="let etapa of etapas; let i = index"
+              <div class="stage"
+                *ngFor="let etapa of etapas; let i = index"
                 [class.completed]="i < etapasConcluidas"
                 [class.current]="i === etapasConcluidas">
 
@@ -141,11 +198,16 @@
               </div>
 
             </div>
+
           </div>
 
-          <button type="button" class="text-action"
+          <button type="button"
+            class="text-action"
             (click)="abrirSecao('entregar')">
-            Acompanhar meu trabalho <span>→</span>
+
+            Acompanhar meu trabalho
+            <span>→</span>
+
           </button>
 
         </section>
@@ -155,11 +217,19 @@
           <section class="card delivery-card">
 
             <div class="delivery-top">
+
               <span class="calendar-symbol">▦</span>
-              <span class="status status-soft">Próxima entrega</span>
+
+              <span class="status status-soft">
+                Próxima entrega
+              </span>
+
             </div>
 
-            <p class="eyebrow">DATA LIMITE · 28 JUNHO</p>
+            <p class="eyebrow">
+              DATA LIMITE · 28 JUNHO
+            </p>
+
             <h2>Versão final do TCC</h2>
 
             <p class="muted">
@@ -167,16 +237,26 @@
             </p>
 
             <div class="deadline-line">
-              <span><b>28</b><small>JUN</small></span>
+
+              <span>
+                <b>28</b>
+                <small>JUN</small>
+              </span>
+
               <span class="deadline-description">
                 Entrega da versão final
                 <strong>Até 23:59</strong>
               </span>
+
             </div>
 
-            <button type="button" class="primary-button full-button"
+            <button type="button"
+              class="primary-button full-button"
               (click)="abrirSecao('entregar')">
-              Entregar trabalho <span>→</span>
+
+              Entregar trabalho
+              <span>→</span>
+
             </button>
 
           </section>
@@ -188,71 +268,112 @@
               <span>Atalhos</span>
             </div>
 
-            <button type="button" class="quick-link"
+            <button type="button"
+              class="quick-link"
               (click)="abrirSecao('arquivos')">
+
               <span class="quick-icon">▱</span>
+
               <span>
                 <strong>Meus arquivos</strong>
                 <small>Consulte seus documentos</small>
               </span>
+
               <b>›</b>
+
             </button>
 
-            <button type="button" class="quick-link"
+            <button type="button"
+              class="quick-link"
               (click)="abrirSecao('perfil')">
+
               <span class="quick-icon">♙</span>
+
               <span>
                 <strong>Meu perfil</strong>
                 <small>Atualize seus dados</small>
               </span>
+
               <b>›</b>
+
             </button>
 
-            <button type="button" class="quick-link"
+            <button type="button"
+              class="quick-link"
               (click)="abrirSecao('configuracoes')">
+
               <span class="quick-icon">⚙</span>
+
               <span>
                 <strong>Configurações</strong>
                 <small>Preferências da conta</small>
               </span>
+
               <b>›</b>
+
             </button>
 
           </section>
 
         </aside>
+
       </div>
 
       <div class="bottom-grid">
 
         <section class="encouragement-card">
+
           <div class="encouragement-icon">✦</div>
+
           <div>
-            <span class="eyebrow">VOCÊ ESTÁ NO CAMINHO CERTO</span>
+            <span class="eyebrow">
+              VOCÊ ESTÁ NO CAMINHO CERTO
+            </span>
+
             <h2>Continue evoluindo!</h2>
-            <p>Cada etapa concluída aproxima você da realização do seu projeto.</p>
+
+            <p>
+              Cada etapa concluída aproxima você
+              da realização do seu projeto.
+            </p>
           </div>
+
           <span class="decorative-star">✧</span>
+
         </section>
 
         <section class="support-card">
+
           <span class="support-icon">?</span>
+
           <div>
+
             <h2>Precisa de ajuda?</h2>
-            <p>Conte com a nossa equipe para tirar suas dúvidas.</p>
+
+            <p>
+              Conte com a nossa equipe para tirar suas dúvidas.
+            </p>
+
             <a href="mailto:suporte@tfcdigital.edu.br">
-              Falar com o suporte <span>→</span>
+              Falar com o suporte
+              <span>→</span>
             </a>
+
           </div>
+
         </section>
 
       </div>
+
     </section>
 
     <!-- ENTREGA -->
-    <section class="subpage" *ngIf="secao === 'entregar'">
+
+    <section class="subpage"
+      *ngIf="secao === 'entregar'">
 
       <span class="eyebrow">ENVIO DE DOCUMENTOS</span>
+
       <h1>Entregar trabalho</h1>
 
       <p class="page-intro">
@@ -262,48 +383,84 @@
       <section class="card form-card">
 
         <div class="form-title">
+
           <span class="quick-icon large">⇧</span>
+
           <div>
             <h2>Enviar documento</h2>
-            <p>Selecione seu arquivo em formato PDF. Tamanho máximo: 30 MB.</p>
+
+            <p>
+              Selecione seu arquivo em formato PDF.
+              Tamanho máximo: 30 MB.
+            </p>
           </div>
+
         </div>
 
         <form (ngSubmit)="enviarTrabalho()">
 
           <div class="upload-area">
-            <span class="upload-icon">⇧</span>
-            <strong>Escolha o arquivo do seu TCC</strong>
-            <small>Somente arquivos PDF · Até 30 MB</small>
 
-            <input id="arquivoTcc" type="file"
+            <span class="upload-icon">⇧</span>
+
+            <strong>Escolha o arquivo do seu TCC</strong>
+
+            <small>
+              Somente arquivos PDF · Até 30 MB
+            </small>
+
+            <input
+              id="arquivoTcc"
+              type="file"
               accept=".pdf,application/pdf"
               (change)="selecionarArquivo($event)">
 
-            <label for="arquivoTcc" class="secondary-button">
+            <label
+              for="arquivoTcc"
+              class="secondary-button">
+
               Selecionar arquivo
+
             </label>
 
-            <p class="selected-file" *ngIf="arquivoSelecionado">
-              Selecionado: {{ arquivoSelecionado.name }}
+            <p class="selected-file"
+              *ngIf="arquivoSelecionado">
+
+              Selecionado:
+              {{ arquivoSelecionado.name }}
+
             </p>
+
           </div>
 
-          <p class="form-message" *ngIf="mensagem">{{ mensagem }}</p>
+          <p class="form-message"
+            *ngIf="mensagem">
+            {{ mensagem }}
+          </p>
 
-          <button type="submit" class="primary-button"
+          <button
+            type="submit"
+            class="primary-button"
             [disabled]="!arquivoSelecionado">
-            Confirmar entrega <span>→</span>
+
+            Confirmar entrega
+            <span>→</span>
+
           </button>
 
         </form>
+
       </section>
+
     </section>
 
     <!-- ARQUIVOS -->
-    <section class="subpage" *ngIf="secao === 'arquivos'">
+
+    <section class="subpage"
+      *ngIf="secao === 'arquivos'">
 
       <span class="eyebrow">DOCUMENTOS DO PROJETO</span>
+
       <h1>Meus arquivos</h1>
 
       <p class="page-intro">
@@ -313,36 +470,60 @@
       <section class="card files-card">
 
         <div class="list-heading">
+
           <h2>Documentos</h2>
-          <span>{{ arquivos.length }} arquivo(s)</span>
-        </div>
 
-        <div class="file-row" *ngFor="let arquivo of arquivos">
-          <span class="file-icon">{{ arquivo.tipo }}</span>
-
-          <span class="file-info">
-            <strong>{{ arquivo.nome }}</strong>
-            <small>{{ arquivo.detalhes }}</small>
+          <span>
+            {{ arquivos.length }} arquivo(s)
           </span>
 
-          <button type="button" class="download-button"
-            aria-label="Baixar arquivo"
-            (click)="baixarArquivo(arquivo)">
-            ↓
-          </button>
         </div>
 
-        <p class="empty-state" *ngIf="arquivos.length === 0">
+        <div class="file-row"
+          *ngFor="let arquivo of arquivos">
+
+          <span class="file-icon">
+            {{ arquivo.tipo }}
+          </span>
+
+          <span class="file-info">
+
+            <strong>{{ arquivo.nome }}</strong>
+
+            <small>{{ arquivo.detalhes }}</small>
+
+          </span>
+
+          <button
+            type="button"
+            class="download-button"
+            aria-label="Baixar arquivo"
+            (click)="baixarArquivo(arquivo)">
+
+            ↓
+
+          </button>
+
+        </div>
+
+        <p class="empty-state"
+          *ngIf="arquivos.length === 0">
+
           Nenhum arquivo cadastrado.
+
         </p>
 
       </section>
+
     </section>
 
     <!-- PERFIL -->
-    <section class="subpage" *ngIf="secao === 'perfil'">
+
+    <section class="subpage"
+      *ngIf="secao === 'perfil'">
 
       <span class="eyebrow">MINHA CONTA</span>
+
       <h1>Meu perfil</h1>
 
       <p class="page-intro">
@@ -352,48 +533,96 @@
       <section class="card form-card">
 
         <div class="profile-summary">
-          <span class="avatar profile-avatar">{{ iniciais }}</span>
+
+          <span class="avatar profile-avatar">
+            {{ iniciais }}
+          </span>
+
           <div>
+
             <h2>{{ aluno.nome }}</h2>
+
             <p>{{ aluno.curso }}</p>
-            <span class="status status-soft">Perfil de aluno</span>
+
+            <span class="status status-soft">
+              Perfil de aluno
+            </span>
+
           </div>
+
         </div>
 
         <form (ngSubmit)="salvarPerfil()">
 
           <div class="field">
-            <label for="perfilNome">Nome completo</label>
-            <input id="perfilNome" name="nome"
-              [(ngModel)]="nome" required>
+
+            <label for="perfilNome">
+              Nome completo
+            </label>
+
+            <input
+              id="perfilNome"
+              name="nome"
+              [(ngModel)]="nome"
+              required>
+
           </div>
 
           <div class="field">
-            <label for="perfilEmail">E-mail</label>
-            <input id="perfilEmail" name="email"
-              type="email" [(ngModel)]="email" required>
+
+            <label for="perfilEmail">
+              E-mail
+            </label>
+
+            <input
+              id="perfilEmail"
+              name="email"
+              type="email"
+              [(ngModel)]="email"
+              required>
+
           </div>
 
           <div class="field">
-            <label for="perfilCurso">Curso</label>
-            <input id="perfilCurso" name="curso"
-              [(ngModel)]="curso" required>
+
+            <label for="perfilCurso">
+              Curso
+            </label>
+
+            <input
+              id="perfilCurso"
+              name="curso"
+              [(ngModel)]="curso"
+              required>
+
           </div>
 
-          <p class="form-message" *ngIf="mensagem">{{ mensagem }}</p>
+          <p class="form-message"
+            *ngIf="mensagem">
+            {{ mensagem }}
+          </p>
 
-          <button type="submit" class="primary-button">
+          <button
+            type="submit"
+            class="primary-button">
+
             Salvar perfil
+
           </button>
 
         </form>
+
       </section>
+
     </section>
 
     <!-- CONFIGURAÇÕES -->
-    <section class="subpage" *ngIf="secao === 'configuracoes'">
+
+    <section class="subpage"
+      *ngIf="secao === 'configuracoes'">
 
       <span class="eyebrow">PREFERÊNCIAS DA CONTA</span>
+
       <h1>Configurações</h1>
 
       <p class="page-intro">
@@ -403,6 +632,7 @@
       <section class="card form-card">
 
         <h2>Dados da conta</h2>
+
         <p class="form-description">
           As alterações também serão refletidas no seu perfil.
         </p>
@@ -410,38 +640,77 @@
         <form (ngSubmit)="salvarConfiguracoes()">
 
           <div class="field">
-            <label for="configNome">Nome</label>
-            <input id="configNome" name="configNome"
-              [(ngModel)]="nome" required>
+
+            <label for="configNome">
+              Nome
+            </label>
+
+            <input
+              id="configNome"
+              name="configNome"
+              [(ngModel)]="nome"
+              required>
+
           </div>
 
           <div class="field">
-            <label for="configEmail">E-mail</label>
-            <input id="configEmail" name="configEmail"
-              type="email" [(ngModel)]="email" required>
+
+            <label for="configEmail">
+              E-mail
+            </label>
+
+            <input
+              id="configEmail"
+              name="configEmail"
+              type="email"
+              [(ngModel)]="email"
+              required>
+
           </div>
 
           <div class="field">
-            <label for="configCurso">Curso</label>
-            <input id="configCurso" name="configCurso"
-              [(ngModel)]="curso" required>
+
+            <label for="configCurso">
+              Curso
+            </label>
+
+            <input
+              id="configCurso"
+              name="configCurso"
+              [(ngModel)]="curso"
+              required>
+
           </div>
 
-          <p class="form-message" *ngIf="mensagem">{{ mensagem }}</p>
+          <p class="form-message"
+            *ngIf="mensagem">
+            {{ mensagem }}
+          </p>
 
-          <button type="submit" class="primary-button">
+          <button
+            type="submit"
+            class="primary-button">
+
             Salvar configurações
+
           </button>
 
         </form>
+
       </section>
+
     </section>
 
   </main>
 
   <footer class="page-footer">
+
     <span>© 2026 TFC DIGITAL</span>
-    <span>Seu espaço para construir o futuro.</span>
+
+    <span>
+      Seu espaço para construir o futuro.
+    </span>
+
   </footer>
 
 </div>
